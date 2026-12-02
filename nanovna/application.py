@@ -882,6 +882,9 @@ class Application(Gtk.Application):
 
     def do_startup(self):
         Gtk.Application.do_startup(self)
+        theme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default())
+        theme.add_search_path(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data"))
+        Gtk.Window.set_default_icon_name("nanovna-linux")
         Gtk.Settings.get_default().set_property("gtk-application-prefer-dark-theme", True)
         css = Gtk.CssProvider()
         css.load_from_data(CSS, -1) if Gtk.get_minor_version() < 12 else css.load_from_bytes(GLib.Bytes.new(CSS))

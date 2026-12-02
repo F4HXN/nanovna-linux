@@ -1,9 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect x="8" y="8" width="112" height="112" rx="24" fill="#1b1d22"/>
-  <circle cx="64" cy="64" r="42" fill="none" stroke="#3a4049" stroke-width="3"/>
-  <circle cx="85" cy="64" r="21" fill="none" stroke="#3a4049" stroke-width="2.5"/>
-  <path d="M22 64H106" stroke="#3a4049" stroke-width="2.5"/>
-  <path d="M106 64A42 42 0 0 0 64 22M106 64A42 42 0 0 1 64 106" fill="none" stroke="#3a4049" stroke-width="2.5"/>
-  <path d="M30 40C48 44 52 84 64 84S80 52 98 46" fill="none" stroke="#4fc3f7" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="64" cy="84" r="7" fill="#ffca28"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="boitier" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4656"/><stop offset="1" stop-color="#1c232d"/>
+    </linearGradient>
+    <linearGradient id="ecran" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1622"/><stop offset="1" stop-color="#08101a"/>
+    </linearGradient>
+    <linearGradient id="or" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a87b1f"/><stop offset=".5" stop-color="#f3d27a"/><stop offset="1" stop-color="#a87b1f"/>
+    </linearGradient>
+  </defs>
+  <!-- connecteurs SMA, port 1 et port 2 -->
+  <g fill="url(#or)">
+    <rect x="62" y="14" width="26" height="30" rx="3"/><rect x="56" y="34" width="38" height="14" rx="3"/>
+    <rect x="168" y="14" width="26" height="30" rx="3"/><rect x="162" y="34" width="38" height="14" rx="3"/>
+  </g>
+  <circle cx="75" cy="22" r="4" fill="#5a4210"/><circle cx="181" cy="22" r="4" fill="#5a4210"/>
+  <!-- boîtier -->
+  <rect x="20" y="44" width="216" height="196" rx="34" fill="url(#boitier)"/>
+  <rect x="20.5" y="44.5" width="215" height="195" rx="33.5" fill="none" stroke="#56657a" stroke-width="1.5"/>
+  <!-- écran -->
+  <rect x="38" y="62" width="180" height="140" rx="14" fill="url(#ecran)"/>
+  <g stroke="#1f3347" stroke-width="2">
+    <path d="M38 97H218M38 132H218M38 167H218"/>
+    <path d="M83 62V202M128 62V202M173 62V202"/>
+  </g>
+  <path d="M38 174H218" stroke="#3d6b4e" stroke-width="2" stroke-dasharray="6 5"/>
+  <!-- courbe de ROS : creux à la résonance -->
+  <path d="M46 76C74 80 96 110 112 160C118 180 124 188 130 188C137 188 143 178 150 158C164 116 188 88 210 82"
+        fill="none" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="130" cy="188" r="9" fill="#4fc3f7" stroke="#08101a" stroke-width="3"/>
+  <!-- boutons -->
+  <circle cx="64" cy="220" r="7" fill="#4fc3f7"/>
+  <circle cx="90" cy="220" r="7" fill="#56657a"/>
+  <rect x="150" y="214" width="62" height="12" rx="6" fill="#56657a"/>
 </svg>
