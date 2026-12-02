@@ -519,6 +519,13 @@ class Fenetre(Gtk.ApplicationWindow):
             if np.isfinite(x[k]) and np.isfinite(x[k + 1]) and x[k] * x[k + 1] < 0 and abs(s11[k]) < 0.95:
                 t = x[k] / (x[k] - x[k + 1])
                 res.append((freqs[k] + t * (freqs[k + 1] - freqs[k]), z.real[k] + t * (z.real[k + 1] - z.real[k])))
+        groupes = []                                    # le bruit fait osciller X autour de 0 : un seul passage
+        for f, R in res:
+            if groupes and f - groupes[-1][-1][0] < (freqs[-1] - freqs[0]) * 0.02:
+                groupes[-1].append((f, R))
+            else:
+                groupes.append([(f, R)])
+        res = [(sum(f for f, _ in g) / len(g), sum(R for _, R in g) / len(g)) for g in groupes]
         if res:
             lignes.append("Résonance (X = 0) :")
             lignes += [f"  {rf.frequence_txt(f)}, R = {rf.nombre(R, 1)} Ω" for f, R in res[:4]]
