@@ -63,3 +63,7 @@ python3 -m unittest discover -s tests
 
 Les tests couvrent les calculs RF et le dialogue avec un faux NanoVNA : connexion, balayage en plusieurs
 passes, erreurs et remise de la plage.
+
+## Licence
+
+MIT, voir `LICENSE`.
